@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MobileMotionTracker.ViewModels"
+             xmlns:conv="clr-namespace:MobileMotionTracker.Converters"
+             x:Class="MobileMotionTracker.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Mobile Motion Tracker"
+             BackgroundColor="#F6F7FB">
+
+    <ContentPage.Resources>
+        <conv:MotionStateColorConverter x:Key="MotionStateColorConverter" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16"
+                             Spacing="16">
+
+            <Label Text="Mobile Motion Tracker"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- 1. Szekció: Helymeghatározás -->
+            <Border Stroke="#DDDDDD"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Helymeghatározás"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="6">
+                        <Label Text="Szélesség:" />
+                        <Label Grid.Column="1"
+                               Text="{Binding LatitudeText, Mode=OneWay}"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Row="1"
+                               Text="Hosszúság:" />
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="{Binding LongitudeText, Mode=OneWay}"
+                               FontAttributes="Bold" />
+                    </Grid>
+
+                    <Button Text="Helyzet lekérdezése"
+                            Clicked="OnGetLocationClicked" />
+
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Állapot:" />
+                        <Label Text="{Binding LocationStatus, Mode=OneWay}"
+                               FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 2. Szekció: Gyorsulásmérő -->
+            <Border Stroke="#DDDDDD"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Gyorsulásmérő"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Mérés:"
+                               VerticalOptions="Center" />
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding IsAccelerometerEnabled, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="6">
+                        <Label Text="X:" />
+                        <Label Grid.Column="1"
+                               Text="{Binding AccelXText, Mode=OneWay}" />
+
+                        <Label Grid.Row="1"
+                               Text="Y:" />
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="{Binding AccelYText, Mode=OneWay}" />
+
+                        <Label Grid.Row="2"
+                               Text="Z:" />
+                        <Label Grid.Row="2"
+                               Grid.Column="1"
+                               Text="{Binding AccelZText, Mode=OneWay}" />
+
+                        <Label Grid.Row="3"
+                               Text="Gyorsulás:" />
+                        <Label Grid.Row="3"
+                               Grid.Column="1"
+                               Text="{Binding AccelMagnitudeText, Mode=OneWay}"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Row="4"
+                               Text="Mozgás:" />
+                        <Label Grid.Row="4"
+                               Grid.Column="1"
+                               Text="{Binding MotionState, Mode=OneWay}"
+                               TextColor="{Binding MotionState, Mode=OneWay, Converter={StaticResource MotionStateColorConverter}}"
+                               FontAttributes="Bold" />
+                    </Grid>
+
+                    <Label Text="{Binding AccelStatus, Mode=OneWay}"
+                           TextColor="Red" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 3. Szekció: Iránytű -->
+            <Border Stroke="#DDDDDD"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Iránytű"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Mérés:"
+                               VerticalOptions="Center" />
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding IsCompassEnabled, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="6">
+                        <Label Text="Irány:" />
+                        <Label Grid.Column="1"
+                               Text="{Binding CompassHeadingText, Mode=OneWay}"
+                               FontAttributes="Bold" />
+
+                        <Label Grid.Row="1"
+                               Text="Égtáj:" />
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="{Binding CompassDirection, Mode=OneWay}"
+                               FontAttributes="Bold" />
+                    </Grid>
+
+                    <Label Text="{Binding CompassStatus, Mode=OneWay}"
+                           TextColor="Red" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
